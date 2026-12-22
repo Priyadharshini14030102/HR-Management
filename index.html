@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>NexaHR India & NRI Enterprise | Indian HRMS & Global Workforce Portal</title>
+  <meta name="description" content="Advanced Indian Enterprise HRMS & Payroll Suite with NRI Tax Exemptions, EPF, ESI, Professional Tax, TDS and Biometric Attendance">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js for High-Performance Visual Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Three.js for 3D Spatial Global Engine & GPU Particle Constellation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- Custom Design System Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Ambient 3D Global Spatial Background Canvas -->
+  <canvas id="three-bg-canvas"></canvas>
+
+  <div id="app-root">
+    <!-- ==========================================
+         VIEW 1: LOGIN & AUTHENTICATION SCREEN
+         ========================================== -->
+    <div id="login-view" class="login-screen-split" style="display: none; width: 100%;">
+      <div class="login-split-container">
+        
+        <!-- LEFT PANEL: Enterprise Showcase & Brand Spatial Depth -->
+        <div class="login-brand-showcase">
+          <div class="brand-showcase-header">
+            <div class="brand-logo-lux">
+              <div class="brand-icon-lux">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="brand-text-lux">
+                <h2>NexaHR</h2>
+                <span>India & Global NRI Edition</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-showcase-content">
+            <div class="enterprise-pill">
+              <span class="live-dot"></span> Next-Gen Indian HRMS & NRI Payroll
+            </div>
+            <h1 class="showcase-headline">
+              Unified Enterprise Workforce & Multi-Country Payroll Suite.
+            </h1>
+            <p class="showcase-subtext">
+              Comprehensive Indian statutory compliance (EPF, ESI, Professional Tax, TDS) synchronized with global NRI expatriate tax exemptions, biometric radar, and multi-hub operations.
+            </p>
+
+            <div class="showcase-features-list">
+              <div class="showcase-feature-item">
+                <div class="feature-icon-box"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="feature-info">
+                  <strong>100% Indian Statutory Engine</strong>
+                  <span>Auto-computed EPF (12%), ESI (0.75%), State PT & Monthly TDS</span>
+                </div>
+              </div>
+
+              <div class="showcase-feature-item">
+                <div class="feature-icon-box"><i class="fa-solid fa-earth-americas"></i></div>
+                <div class="feature-info">
+                  <strong>Global NRI & Offshore Hubs</strong>
+                  <span>Bengaluru HQ, Dubai, Singapore, London & San Jose</span>
+                </div>
+              </div>
+
+              <div class="showcase-feature-item">
+                <div class="feature-icon-box"><i class="fa-solid fa-fingerprint"></i></div>
+                <div class="feature-info">
+                  <strong>Biometric Digital Attendance</strong>
+                  <span>Geofenced Web Check-In, Overtime Tracker & Shift Approvals</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-showcase-footer">
+            <div class="global-hubs-ticker">
+              <span class="hub-pill"><span class="hub-led led-green"></span> Bengaluru HQ</span>
+              <span class="hub-pill"><span class="hub-led led-purple"></span> Dubai NRI Hub</span>
+              <span class="hub-pill"><span class="hub-led led-blue"></span> Singapore Hub</span>
+              <span class="hub-pill"><span class="hub-led led-amber"></span> London UK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: Glassmorphism Authentication Station -->
+        <div class="login-auth-station">
+          <div class="auth-station-header">
+            <div class="security-chip">
+              <i class="fa-solid fa-shield-halved"></i> 256-Bit Bank-Grade Auth
+            </div>
+            <button type="button" class="theme-toggle-btn-login" onclick="app.toggleTheme()" title="Toggle Light / Dark Mode">
+              <i class="fa-solid fa-sun" id="theme-toggle-icon"></i>
+            </button>
+          </div>
+
+          <div class="auth-card-body">
+            <div class="auth-heading">
+              <h2>Sign In to Portal</h2>
+              <p>Select a pre-loaded test profile or enter credentials manually</p>
+            </div>
+
+            <!-- ONE-CLICK INTERACTIVE ROLE SELECTOR PILLS -->
+            <div class="role-selector-wrap">
+              <div class="role-selector-label">
+                <i class="fa-solid fa-users-viewfinder"></i> Instant Role Selection:
+              </div>
+              <div class="role-pills-row">
+                <button type="button" class="role-selector-pill active" data-role="admin" onclick="app.selectRoleProfile('admin')">
+                  <i class="fa-solid fa-crown"></i> Admin
+                </button>
+                <button type="button" class="role-selector-pill" data-role="hrmanager" onclick="app.selectRoleProfile('hrmanager')">
+                  <i class="fa-solid fa-user-tie"></i> HR VP
+                </button>
+                <button type="button" class="role-selector-pill" data-role="payroll" onclick="app.selectRoleProfile('payroll')">
+                  <i class="fa-solid fa-indian-rupee-sign"></i> Payroll
+                </button>
+                <button type="button" class="role-selector-pill" data-role="manager" onclick="app.selectRoleProfile('manager')">
+                  <i class="fa-solid fa-users-gear"></i> Lead
+                </button>
+                <button type="button" class="role-selector-pill" data-role="employee" onclick="app.selectRoleProfile('employee')">
+                  <i class="fa-solid fa-globe"></i> NRI (ESS)
+                </button>
+              </div>
+            </div>
+
+            <!-- ACTIVE PROFILE BANNER -->
+            <div class="active-profile-card" id="active-profile-banner">
+              <div class="active-prof-avatar" id="prof-banner-avatar">RS</div>
+              <div class="active-prof-text">
+                <strong id="prof-banner-name">Rajesh Sharma (MD)</strong>
+                <span id="prof-banner-desc">Super Admin &bull; Full Organization Access</span>
+              </div>
+              <button type="button" class="btn-fast-auth" onclick="app.loginSelectedProfile()">
+                <i class="fa-solid fa-bolt"></i> Fast Sign In
+              </button>
+            </div>
+
+            <!-- MANUAL CREDENTIAL FORM -->
+            <form id="login-form" onsubmit="app.handleLogin(event)">
+              <div class="form-group-lux">
+                <label for="login-username"><i class="fa-solid fa-user"></i> Username or Email</label>
+                <div class="input-lux-wrap">
+                  <input type="text" id="login-username" class="form-control-lux" value="admin" placeholder="e.g. admin or employee" required autocomplete="username">
+                </div>
+              </div>
+
+              <div class="form-group-lux">
+                <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                <div class="input-lux-wrap">
+                  <input type="password" id="login-password" class="form-control-lux" value="admin123" placeholder="••••••••" required autocomplete="current-password">
+                  <button type="button" class="btn-eye-toggle" onclick="app.togglePasswordVisibility('login-password')">
+                    <i class="fa-solid fa-eye" id="login-password-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-meta-row">
+                <label class="custom-checkbox-wrap">
+                  <input type="checkbox" id="login-remember" checked>
+                  <span class="checkmark"></span>
+                  <span>Remember session</span>
+                </label>
+                <a href="javascript:void(0)" onclick="app.openForgotPasswordModal()" class="forgot-pass-link">Forgot Password?</a>
+              </div>
+
+              <button type="submit" id="btn-login-submit" class="btn-primary-lux">
+                <span>Sign In to NexaHR</span>
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              </button>
+            </form>
+
+            <!-- ALL DEMO CREDENTIALS DIRECTORY ACCORDION -->
+            <div class="credentials-accordion">
+              <button type="button" class="btn-creds-toggle" onclick="app.toggleCredentialsDirectory()">
+                <span class="toggle-text"><i class="fa-solid fa-key"></i> View All 5 Demo Accounts</span>
+                <i class="fa-solid fa-chevron-down toggle-arrow" id="creds-chevron-icon"></i>
+              </button>
+
+              <div class="creds-drawer" id="credentials-drawer" style="display: none;">
+                <div class="creds-grid">
+                  <div class="cred-card" onclick="app.selectRoleProfile('admin')">
+                    <div class="cred-badge badge-admin"><i class="fa-solid fa-crown"></i> Super Admin</div>
+                    <div class="cred-name">Rajesh Sharma</div>
+                    <div class="cred-pair">
+                      <span>User: <code>admin</code></span>
+                      <span>Pass: <code>admin123</code></span>
+                    </div>
+                  </div>
+
+                  <div class="cred-card" onclick="app.selectRoleProfile('hrmanager')">
+                    <div class="cred-badge badge-hr"><i class="fa-solid fa-user-tie"></i> HR VP</div>
+                    <div class="cred-name">Priya Sundaram</div>
+                    <div class="cred-pair">
+                      <span>User: <code>hrmanager</code></span>
+                      <span>Pass: <code>hr123</code></span>
+                    </div>
+                  </div>
+
+                  <div class="cred-card" onclick="app.selectRoleProfile('payroll')">
+                    <div class="cred-badge badge-payroll"><i class="fa-solid fa-indian-rupee-sign"></i> Payroll Head</div>
+                    <div class="cred-name">Marcus D'Souza</div>
+                    <div class="cred-pair">
+                      <span>User: <code>payroll</code></span>
+                      <span>Pass: <code>payroll123</code></span>
+                    </div>
+                  </div>
+
+                  <div class="cred-card" onclick="app.selectRoleProfile('manager')">
+                    <div class="cred-badge badge-lead"><i class="fa-solid fa-users-gear"></i> Lead Manager</div>
+                    <div class="cred-name">Ananya Iyer</div>
+                    <div class="cred-pair">
+                      <span>User: <code>manager</code></span>
+                      <span>Pass: <code>manager123</code></span>
+                    </div>
+                  </div>
+
+                  <div class="cred-card" onclick="app.selectRoleProfile('employee')">
+                    <div class="cred-badge badge-nri"><i class="fa-solid fa-globe"></i> NRI Employee</div>
+                    <div class="cred-name">Rohan Verma</div>
+                    <div class="cred-pair">
+                      <span>User: <code>employee</code></span>
+                      <span>Pass: <code>emp123</code></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         VIEW 2: AUTHENTICATED DASHBOARD APPLICATION
+         ========================================== -->
+    <div id="main-app" class="app-container" style="display: none;">
+      
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="app-sidebar">
+        <div class="sidebar-header">
+          <div class="brand-logo">
+            <div class="brand-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="brand-text">
+              <h2>NexaHR</h2>
+              <span>Enterprise Suite</span>
+            </div>
+          </div>
+          <button class="icon-btn mobile-close-btn" onclick="app.toggleSidebar()" style="display: none;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="sidebar-nav" id="sidebar-navigation">
+          <!-- Dynamic Nav Items rendered based on User Role -->
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-profile-badge">
+            <img id="nav-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Avatar" class="user-avatar">
+            <div class="user-details">
+              <div id="nav-user-name" class="user-name">Alexander Wright</div>
+              <div id="nav-user-role" class="user-role-tag">Super Admin</div>
+            </div>
+            <button class="icon-btn" onclick="app.handleLogout()" title="Sign Out" style="width: 32px; height: 32px;">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Mobile Sidebar Backdrop Overlay -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="app.toggleSidebar()"></div>
+
+      <!-- MAIN CONTENT WRAPPER -->
+      <div class="main-wrapper">
+        <!-- TOP NAVBAR -->
+        <header class="top-navbar">
+          <div class="navbar-left">
+            <button class="icon-btn mobile-toggle-btn" onclick="app.toggleSidebar()">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="global-search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="global-search-input" placeholder="Search employees, payroll, leaves..." oninput="app.handleGlobalSearch(this.value)">
+            </div>
+          </div>
+
+          <div class="navbar-right">
+            <!-- Digital Live Clock -->
+            <div class="header-clock">
+              <i class="fa-regular fa-clock"></i>
+              <span id="live-clock-time">12:00:00 PM</span>
+            </div>
+
+            <!-- Dark / Light Theme Toggle -->
+            <button class="icon-btn" onclick="app.toggleTheme()" title="Toggle Theme">
+              <i class="fa-solid fa-moon" id="theme-toggle-icon"></i>
+            </button>
+
+            <!-- Notifications Bell & Dropdown -->
+            <div style="position: relative;">
+              <button class="icon-btn" onclick="app.toggleNotificationsDropdown()" title="Notifications">
+                <i class="fa-regular fa-bell"></i>
+                <span id="notif-unread-badge" class="icon-badge" style="display: none;">0</span>
+              </button>
+              
+              <div id="notif-dropdown-menu" class="notif-dropdown">
+                <div class="notif-header">
+                  <h4>Notifications</h4>
+                  <button class="btn btn-sm btn-outline" onclick="app.markAllNotificationsRead()">Mark all as read</button>
+                </div>
+                <div id="notif-dropdown-list" class="notif-list">
+                  <!-- Notifications injected dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Password Change / Quick Profile -->
+            <button class="icon-btn" onclick="app.openChangePasswordModal()" title="Change Password">
+              <i class="fa-solid fa-key"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT CONTAINER -->
+        <main class="page-container" id="page-content-area">
+          <!-- Dynamic Sections loaded here -->
+        </main>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODALS REPOSITORY
+       ========================================== -->
+
+  <!-- Add / Edit Employee Modal -->
+  <div id="modal-employee-form" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3 id="modal-emp-title"><i class="fa-solid fa-user-plus"></i> New Employee Registration</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-employee-form')"></i>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" onclick="app.switchFormTab('emp-tab-personal', this)">Personal Info</button>
+          <button class="modal-tab-btn" onclick="app.switchFormTab('emp-tab-employment', this)">Employment</button>
+          <button class="modal-tab-btn" onclick="app.switchFormTab('emp-tab-financial', this)">Financial & Bank</button>
+        </div>
+
+        <form id="form-employee" onsubmit="app.saveEmployee(event)">
+          <input type="hidden" id="emp-edit-id">
+          
+          <!-- TAB 1: Personal -->
+          <div id="emp-tab-personal" class="form-tab-content">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" id="emp-firstname" class="form-control" required placeholder="e.g. Rohan">
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" id="emp-lastname" class="form-control" required placeholder="e.g. Verma">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Work Email Address *</label>
+                <input type="email" id="emp-email" class="form-control" required placeholder="rohan.verma@nexahr.in">
+              </div>
+              <div class="form-group">
+                <label>Phone Number (India / Global)</label>
+                <input type="text" id="emp-phone" class="form-control" placeholder="+91 98450 12345 or +971 50 123 4567">
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="emp-dob" class="form-control" value="1994-07-19">
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select id="emp-gender" class="form-control">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Non-Binary">Non-Binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>NRI / Residency Status *</label>
+                <select id="emp-nri-status" class="form-control">
+                  <option value="Resident Indian">Resident Indian</option>
+                  <option value="Non-Resident Indian (NRI - UAE / GCC)">NRI (UAE / Middle East)</option>
+                  <option value="Non-Resident Indian (NRI - Singapore / APAC)">NRI (Singapore / APAC)</option>
+                  <option value="Non-Resident Indian (NRI - USA / Europe)">NRI (USA / Europe)</option>
+                  <option value="Overseas Citizen of India (OCI)">OCI Cardholder</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Income Tax PAN Number</label>
+                <input type="text" id="emp-pan" class="form-control" placeholder="e.g. ABCPV1234F" style="text-transform: uppercase;">
+              </div>
+              <div class="form-group">
+                <label>PF / UAN (Universal Account Number)</label>
+                <input type="text" id="emp-uan" class="form-control" placeholder="e.g. 100984432110">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Current / Origin Address</label>
+              <input type="text" id="emp-address" class="form-control" placeholder="House/Flat No, Street, City, State, PIN">
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact</label>
+              <input type="text" id="emp-emergency" class="form-control" placeholder="Contact Name & Phone (Relationship)">
+            </div>
+          </div>
+
+          <!-- TAB 2: Employment -->
+          <div id="emp-tab-employment" class="form-tab-content" style="display: none;">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Department *</label>
+                <select id="emp-department" class="form-control" required>
+                  <option value="Engineering & Cloud">Engineering & Cloud</option>
+                  <option value="Human Resources & Talent">Human Resources & Talent</option>
+                  <option value="Finance & Direct Tax">Finance & Direct Tax</option>
+                  <option value="Product & NRI Solutions">Product & NRI Solutions</option>
+                  <option value="Executive Management">Executive Management</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Designation *</label>
+                <input type="text" id="emp-designation" class="form-control" required placeholder="e.g. Principal Cloud Architect">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Joining Date</label>
+                <input type="date" id="emp-joining-date" class="form-control">
+              </div>
+              <div class="form-group">
+                <label>Employment / Contract Type</label>
+                <select id="emp-type" class="form-control">
+                  <option value="Full-Time (Permanent)">Full-Time (Permanent)</option>
+                  <option value="Global NRI Contract">Global NRI Contract</option>
+                  <option value="Consultant / Retainer">Consultant / Retainer</option>
+                  <option value="Intern">Intern</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Reporting Manager</label>
+                <input type="text" id="emp-manager" class="form-control" value="Rajesh Sharma">
+              </div>
+              <div class="form-group">
+                <label>Work Location Hub</label>
+                <input type="text" id="emp-location" class="form-control" value="Bengaluru HQ / Dubai UAE Hub">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="emp-status" class="form-control">
+                <option value="Active">Active</option>
+                <option value="Probation">Probation</option>
+                <option value="On Notice">On Notice</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TAB 3: Financial & Bank -->
+          <div id="emp-tab-financial" class="form-tab-content" style="display: none;">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Basic Salary (₹/mo) *</label>
+                <input type="number" id="emp-basic" class="form-control" required value="120000">
+              </div>
+              <div class="form-group">
+                <label>HRA Allowance (₹/mo)</label>
+                <input type="number" id="emp-hra" class="form-control" value="48000">
+              </div>
+              <div class="form-group">
+                <label>Travel / LTA Allowance (₹/mo)</label>
+                <input type="number" id="emp-travel" class="form-control" value="15000">
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Medical Allowance (₹/mo)</label>
+                <input type="number" id="emp-medical" class="form-control" value="10000">
+              </div>
+              <div class="form-group">
+                <label>Special Allowance (₹/mo)</label>
+                <input type="number" id="emp-special" class="form-control" value="35000">
+              </div>
+              <div class="form-group">
+                <label>Bonus / NRI Performance (₹)</label>
+                <input type="number" id="emp-bonus" class="form-control" value="0">
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Bank Name</label>
+                <input type="text" id="emp-bank" class="form-control" value="HDFC Bank Ltd. (NRE/Domestic)">
+              </div>
+              <div class="form-group">
+                <label>Account Number</label>
+                <input type="text" id="emp-account" class="form-control" value="50100458991122">
+              </div>
+              <div class="form-group">
+                <label>IFSC Code</label>
+                <input type="text" id="emp-ifsc" class="form-control" value="HDFC0000045" style="text-transform: uppercase;">
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer" style="margin-top: 24px;">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-employee-form')">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Employee Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 360° Employee Details & Timeline Modal -->
+  <div id="modal-employee-view" class="modal-overlay">
+    <div class="modal-box modal-lg">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-id-card"></i> 360° Employee Profile</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-employee-view')"></i>
+      </div>
+      <div class="modal-body" id="emp-view-body">
+        <!-- Injected dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="app.closeModal('modal-employee-view')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apply Leave Modal -->
+  <div id="modal-apply-leave" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-plus"></i> Submit Leave Request</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-apply-leave')"></i>
+      </div>
+      <div class="modal-body">
+        <form id="form-apply-leave" onsubmit="app.submitLeaveRequest(event)">
+          <div class="form-group">
+            <label>Leave Type *</label>
+            <select id="leave-type-select" class="form-control" required>
+              <option value="Casual Leave">Casual Leave (CL)</option>
+              <option value="Sick Leave">Sick Leave (SL)</option>
+              <option value="Earned Leave">Earned Leave (EL)</option>
+              <option value="Work From Home">Work From Home (WFH)</option>
+              <option value="Unpaid Leave">Unpaid Leave (LWP)</option>
+              <option value="Maternity Leave">Maternity Leave</option>
+              <option value="Paternity Leave">Paternity Leave</option>
+            </select>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Start Date *</label>
+              <input type="date" id="leave-start-date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>End Date *</label>
+              <input type="date" id="leave-end-date" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Reason / Justification *</label>
+            <textarea id="leave-reason" class="form-control" rows="3" required placeholder="Please provide details for the requested absence..."></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-apply-leave')">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Leave Request Modal (Manager / HR) -->
+  <div id="modal-review-leave" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-clipboard-check"></i> Review Leave Application</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-review-leave')"></i>
+      </div>
+      <div class="modal-body">
+        <div id="review-leave-details" style="margin-bottom: 20px;"></div>
+        <div class="form-group">
+          <label>Manager / HR Comments & Remarks</label>
+          <textarea id="review-leave-comment" class="form-control" rows="3" placeholder="Add approval or rejection remarks..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" onclick="app.handleLeaveDecision('reject')"><i class="fa-solid fa-xmark"></i> Reject Request</button>
+        <button class="btn btn-success" onclick="app.handleLeaveDecision('approve')"><i class="fa-solid fa-check"></i> Approve Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process Payroll Generation Modal -->
+  <div id="modal-process-payroll" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calculator"></i> Run Monthly Payroll Engine</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-process-payroll')"></i>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Select Processing Payroll Month *</label>
+          <input type="month" id="payroll-run-month" class="form-control" value="2026-10">
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">
+            The engine will automatically calculate Basic, Allowances, PF, ESI, TDS, and Overtime for all active staff members.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="app.closeModal('modal-process-payroll')">Cancel</button>
+        <button class="btn btn-primary" onclick="app.executePayrollRun()"><i class="fa-solid fa-bolt"></i> Generate Draft Calculation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ultra-Realistic Printable Payslip Modal -->
+  <div id="modal-payslip-viewer" class="modal-overlay">
+    <div class="modal-box modal-lg" style="background: #ffffff;">
+      <div class="modal-drag-pill" style="background: rgba(0,0,0,0.2);"></div>
+      <div class="modal-header" style="border-bottom: 1px solid #e2e8f0; color: #0f172a;">
+        <h3 style="color: #0f172a;"><i class="fa-solid fa-receipt"></i> Official Salary Payslip</h3>
+        <i class="fa-solid fa-xmark modal-close" style="color: #64748b;" onclick="app.closeModal('modal-payslip-viewer')"></i>
+      </div>
+      <div class="modal-body" id="payslip-modal-content" style="padding: 0;">
+        <!-- Injected dynamically -->
+      </div>
+      <div class="modal-footer" style="background: #f8fafc; border-top: 1px solid #e2e8f0;">
+        <button class="btn btn-secondary" onclick="app.closeModal('modal-payslip-viewer')">Close</button>
+        <button class="btn btn-outline" onclick="app.simulateEmailPayslip()"><i class="fa-solid fa-envelope"></i> Email Payslip</button>
+        <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Payslip / Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Account Management Modal (Super Admin) -->
+  <div id="modal-user-form" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3 id="modal-user-title"><i class="fa-solid fa-user-shield"></i> User Account Setup</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-user-form')"></i>
+      </div>
+      <div class="modal-body">
+        <form id="form-user-account" onsubmit="app.saveUserAccount(event)">
+          <div class="form-group">
+            <label>Link to Employee (Optional)</label>
+            <select id="user-emp-select" class="form-control" onchange="app.handleUserEmployeeSelect(this.value)">
+              <option value="">-- No Linked Employee (System User) --</option>
+            </select>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="user-fullname" class="form-control" required placeholder="e.g. Marcus Vance">
+            </div>
+            <div class="form-group">
+              <label>Username *</label>
+              <input type="text" id="user-username" class="form-control" required placeholder="e.g. mvance">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="user-email" class="form-control" required placeholder="mvance@nexahr.com">
+            </div>
+            <div class="form-group">
+              <label>Role Assignment *</label>
+              <select id="user-role" class="form-control" required>
+                <option value="SUPER_ADMIN">SUPER ADMIN</option>
+                <option value="HR_MANAGER">HR MANAGER</option>
+                <option value="PAYROLL_ADMIN">PAYROLL ADMIN</option>
+                <option value="MANAGER">MANAGER</option>
+                <option value="EMPLOYEE">EMPLOYEE</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Initial Password *</label>
+            <input type="text" id="user-password" class="form-control" required value="Pass@2026!">
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-user-form')">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Create User Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="modal-change-password" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-key"></i> Change Account Password</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-change-password')"></i>
+      </div>
+      <div class="modal-body">
+        <form id="form-change-password" onsubmit="app.handleChangePassword(event)">
+          <div class="form-group">
+            <label>Current Password *</label>
+            <input type="password" id="chg-curr-pass" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>New Password (min 6 characters) *</label>
+            <input type="password" id="chg-new-pass" class="form-control" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password *</label>
+            <input type="password" id="chg-confirm-pass" class="form-control" required minlength="6">
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-change-password')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Update Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="modal-forgot-password" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-unlock-keyhole"></i> Reset Your Password</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-forgot-password')"></i>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+          Enter your registered work email and we will generate secure password reset instructions for your account.
+        </p>
+        <form id="form-forgot-password" onsubmit="app.handleForgotPassword(event)">
+          <div class="form-group">
+            <label>Work Email Address *</label>
+            <input type="email" id="forgot-email" class="form-control" required placeholder="admin@nexahr.com">
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-forgot-password')">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Reset Instructions</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Attendance Modal -->
+  <div id="modal-manual-attendance" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-drag-pill"></div>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Manual Attendance Record Entry</h3>
+        <i class="fa-solid fa-xmark modal-close" onclick="app.closeModal('modal-manual-attendance')"></i>
+      </div>
+      <div class="modal-body">
+        <form id="form-manual-attendance" onsubmit="app.saveManualAttendance(event)">
+          <div class="form-group">
+            <label>Employee *</label>
+            <select id="manual-att-emp" class="form-control" required>
+              <!-- Filled via JS -->
+            </select>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Date *</label>
+              <input type="date" id="manual-att-date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Status *</label>
+              <select id="manual-att-status" class="form-control" required>
+                <option value="Present">Present</option>
+                <option value="Late">Late</option>
+                <option value="Work From Home">Work From Home</option>
+                <option value="Half Day">Half Day</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Check In (HH:MM)</label>
+              <input type="time" id="manual-att-in" class="form-control" value="09:00">
+            </div>
+            <div class="form-group">
+              <label>Check Out (HH:MM)</label>
+              <input type="time" id="manual-att-out" class="form-control" value="18:00">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-manual-attendance')">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Attendance</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- Client-Side Standalone Data Engine Scripts (No Node.js Required) -->
+  <script src="js/seed-data.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/three-scene.js"></script>
+</body>
+</html>
